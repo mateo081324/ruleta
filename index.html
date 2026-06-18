@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ruleta</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    text-align:center;
+    background:#f2f2f2;
+}
+
+
+h1{
+    font-size:40px;
+    margin-top:50px;
+}
+
+
+#resultado{
+
+    font-size:35px;
+    margin:50px;
+    font-weight:bold;
+
+}
+
+
+button{
+
+    font-size:20px;
+    padding:15px 40px;
+    cursor:pointer;
+    border-radius:10px;
+    border:none;
+    background:black;
+    color:white;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<h1>🎡 RUEDA DE PREMIOS</h1>
+
+
+<div id="resultado">
+Presiona Girar
+</div>
+
+
+<button onclick="girar()">
+Girar
+</button>
+
+
+
+<script>
+
+
+let regalos = [
+
+"🎧 Auriculares",
+"🍫 Chocolate",
+"🧉 Mate",
+"🎮 Joystick",
+"🎁 Gift Card",
+"😢 Nada"
+
+];
+
+
+let girando = false;
+
+
+
+function animar(indice=0, velocidad=50, vueltas=0){
+
+
+let resultado = document.getElementById("resultado");
+
+
+resultado.innerHTML = regalos[indice];
+
+
+
+let siguiente = (indice + 1) % regalos.length;
+
+
+
+if(vueltas < 30){
+
+
+setTimeout(()=>{
+
+
+animar(
+    siguiente,
+    velocidad + 5,
+    vueltas + 1
+);
+
+
+}, velocidad);
+
+
+
+}else{
+
+
+girando = false;
+
+
+}
+
+
+}
+
+
+
+
+function girar(){
+
+
+if(girando){
+    return;
+}
+
+
+girando = true;
+
+
+
+let inicio = Math.floor(
+Math.random() * regalos.length
+);
+
+
+
+animar(inicio);
+
+
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
